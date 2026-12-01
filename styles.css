@@ -1,0 +1,519 @@
+/* 2000s Retro LED Aquarium Theme */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 14px;
+  font-family: "Verdana", "Tahoma", "Comic Sans MS", sans-serif;
+  color: #001b3a;
+  background-color: #0b3c75;
+  background-image:
+    radial-gradient(#7fe7ff 1px, transparent 1px),
+    radial-gradient(#ffffff 1px, transparent 1px),
+    linear-gradient(180deg, #0a2a5e 0%, #1565a8 50%, #0b3c75 100%);
+  background-size: 40px 40px, 70px 70px, 100% 100%;
+  background-position: 0 0, 20px 20px, 0 0;
+  min-height: 100vh;
+}
+
+.page-wrapper {
+  max-width: 1140px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* Classic 2000s Beveled Window Panel */
+.win-panel {
+  background: #d4d0c8;
+  border: 3px outset #ffffff;
+  box-shadow: 4px 4px 0px rgba(0, 0, 0, 0.55);
+}
+
+.win-titlebar {
+  background: linear-gradient(90deg, #003399 0%, #1084d0 65%, #5ec8f2 100%);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: bold;
+  padding: 4px 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  letter-spacing: 0.4px;
+  text-shadow: 1px 1px 0 #001540;
+}
+
+.win-dots {
+  font-family: "Courier New", monospace;
+  font-size: 11px;
+}
+
+/* Full-width Centered Header aligned with main grid */
+.retro-header {
+  width: 100%;
+}
+
+.title-box {
+  width: 100%;
+}
+
+/* Main Stage: Aquarium + Bottom Bar on left, Score Chart aligned flush on right */
+.main-stage-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: 14px;
+  align-items: start;
+}
+
+.main-left-col,
+.right-sidebar-col {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.aquarium-stage {
+  width: 100%;
+}
+
+.score-chart {
+  margin-top: 0;
+}
+
+.title-content {
+  padding: 10px 14px;
+  background: linear-gradient(180deg, #e7f6ff 0%, #bfe8ff 100%);
+}
+
+.title-content h1 {
+  margin: 0 0 8px 0;
+  font-size: 24px;
+  color: #003388;
+  text-shadow: 2px 2px 0 #ffffff, 3px 3px 0 #70c5ff;
+  text-align: center;
+}
+
+.marquee-wrap {
+  background: #001133;
+  color: #66ff99;
+  border: 2px inset #808080;
+  padding: 4px 6px;
+  font-family: "Courier New", monospace;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+/* Top-Right Score Chart */
+.score-chart .score-body {
+  padding: 8px 10px;
+  background: #f0f6ff;
+}
+
+.hit-counter-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.label-2000 {
+  font-size: 12px;
+  font-weight: bold;
+  color: #002b66;
+}
+
+.lcd-counter {
+  background: #071907;
+  color: #39ff14;
+  font-family: "Courier New", monospace;
+  font-size: 18px;
+  font-weight: bold;
+  padding: 2px 8px;
+  border: 2px inset #808080;
+  letter-spacing: 2px;
+}
+
+.score-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11px;
+  background: #ffffff;
+  border: 2px inset #808080;
+  margin-bottom: 6px;
+}
+
+.score-table th,
+.score-table td {
+  border: 1px solid #b5c7de;
+  padding: 2px 6px;
+  text-align: left;
+}
+
+.score-table th {
+  background: #cce4ff;
+  color: #002b66;
+}
+
+.score-table td:last-child,
+.score-table th:last-child {
+  text-align: right;
+  font-family: "Courier New", monospace;
+  font-weight: bold;
+}
+
+.fish-cell {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.fish-cell img {
+  width: 20px;
+  height: 15px;
+  object-fit: contain;
+}
+
+.rare-tally {
+  display: flex;
+  justify-content: space-between;
+  background: #fff4c2;
+  border: 2px ridge #f0b400;
+  padding: 4px 8px;
+  font-size: 12px;
+  color: #663d00;
+}
+
+/* Aquarium fills left column cleanly */
+.aquarium-box {
+  width: 100%;
+}
+
+.status-pill {
+  padding: 2px 7px;
+  font-size: 10px;
+  border: 1px solid #ffffff;
+  font-family: "Courier New", monospace;
+}
+
+.status-pill.online {
+  background: #169c36;
+  color: #ffffff;
+}
+
+.status-pill.offline {
+  background: #aa2222;
+  color: #ffffff;
+}
+
+.status-pill.warn {
+  background: #cc7a00;
+  color: #ffffff;
+}
+
+/* 2000s white Flash-stage outer frame with aquarium centered inside */
+.tank-viewport {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 11;
+  overflow: hidden;
+  background-color: #f7f9fc;
+  background-image:
+    linear-gradient(to right, #e6edf5 1px, transparent 1px),
+    linear-gradient(to bottom, #e6edf5 1px, transparent 1px);
+  background-size: 20px 20px;
+  border-top: 2px inset #808080;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 12% 5% 3% 5%;
+}
+
+.aquarium-stage-inner {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3412 / 2697;
+}
+
+/* Layer 1: Background */
+.layer-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  z-index: 1;
+  user-select: none;
+}
+
+/* Layer 2: Swimming Fish (clipped strictly inside the glass window) */
+.layer-fish {
+  position: absolute;
+  left: 13%;
+  right: 13%;
+  top: 16%;
+  bottom: 22%;
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.fish-sprite {
+  position: absolute;
+  will-change: transform;
+  user-select: none;
+  filter: drop-shadow(0 2px 4px rgba(0, 15, 40, 0.45));
+}
+
+.fish-sprite.rare-glow {
+  filter: drop-shadow(0 0 10px rgba(255, 220, 60, 0.95));
+}
+
+/* Layer 3b: Cat Paw (in front of the LED display, coming down from top) */
+.cat-paw {
+  position: absolute;
+  right: 14%;
+  top: -32%;
+  width: 24%;
+  height: auto;
+  z-index: 5;
+  pointer-events: none;
+  user-select: none;
+  filter: drop-shadow(-3px 4px 6px rgba(0, 0, 0, 0.45));
+  transition: filter 0.15s ease;
+}
+
+.cat-paw.catching {
+  filter: drop-shadow(0 0 14px #ffe066);
+}
+
+/* Layer 3: LED Display Overlay on Top */
+.layer-led {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+  z-index: 4;
+  pointer-events: none;
+  user-select: none;
+}
+
+.catch-pop {
+  position: absolute;
+  z-index: 3;
+  font-family: "Comic Sans MS", "Verdana", sans-serif;
+  font-weight: bold;
+  font-size: 18px;
+  color: #ffff66;
+  text-shadow: 2px 2px 0 #002266;
+  pointer-events: none;
+  animation: floatUp 0.9s ease-out forwards;
+}
+
+@keyframes floatUp {
+  0% {
+    opacity: 1;
+    transform: translateY(0) scale(0.9);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-38px) scale(1.15);
+  }
+}
+
+.rare-bang {
+  position: absolute;
+  z-index: 4;
+  font-family: "Comic Sans MS", "Verdana", sans-serif;
+  font-weight: 900;
+  font-size: 26px;
+  color: #ffdd00;
+  -webkit-text-stroke: 1.5px #cc0000;
+  text-shadow: 2px 2px 0 #001b3a;
+  pointer-events: none;
+  animation: bangPop 0.45s ease-out infinite alternate;
+}
+
+@keyframes bangPop {
+  0% {
+    transform: scale(0.95) rotate(var(--rot, 0deg));
+  }
+  100% {
+    transform: scale(1.2) rotate(var(--rot, 0deg));
+  }
+}
+
+/* Side Section Below the Aquarium (matches aquarium width) */
+.bottom-bar {
+  display: block;
+  width: 100%;
+}
+
+.side-reset-panel,
+.retro-badges {
+  display: flex;
+  flex-direction: column;
+}
+
+.control-row {
+  padding: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.retro-btn {
+  font-family: "Verdana", "Tahoma", sans-serif;
+  font-size: 12px;
+  font-weight: bold;
+  padding: 7px 14px;
+  cursor: pointer;
+  border: 3px outset #ffffff;
+  background: #d4d0c8;
+  color: #000000;
+}
+
+.retro-btn:active {
+  border-style: inset;
+  transform: translate(1px, 1px);
+}
+
+.primary-btn {
+  background: linear-gradient(180deg, #5cc3ff 0%, #1979cc 100%);
+  color: #ffffff;
+  text-shadow: 1px 1px 0 #002b66;
+}
+
+.danger-btn {
+  background: linear-gradient(180deg, #ff9966 0%, #cc3300 100%);
+  color: #ffffff;
+  text-shadow: 1px 1px 0 #550000;
+}
+
+.diagnostics-box {
+  margin: 0 10px 10px 10px;
+  padding: 6px 8px;
+  background: #ffffff;
+  border: 2px inset #808080;
+  font-family: "Courier New", monospace;
+  font-size: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.error-banner {
+  margin: 0 10px 10px 10px;
+  padding: 7px 9px;
+  background: #ffe0e0;
+  border: 2px ridge #cc0000;
+  color: #880000;
+  font-size: 11px;
+}
+
+.badges-body {
+  padding: 10px;
+  font-size: 12px;
+  background: #f0f6ff;
+  flex: 1;
+}
+
+.badges-body p {
+  margin: 0 0 8px 0;
+}
+
+.tiny-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.badge-chip {
+  background: #003399;
+  color: #7fe7ff;
+  border: 2px outset #5ec8f2;
+  padding: 2px 6px;
+  font-family: "Courier New", monospace;
+  font-size: 10px;
+  font-weight: bold;
+}
+
+/* 2000s Pop-up Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 15, 45, 0.72);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+  padding: 16px;
+}
+
+.modal-window {
+  width: 100%;
+  max-width: 420px;
+}
+
+.modal-titlebar {
+  background: linear-gradient(90deg, #880088 0%, #cc3399 60%, #ff99cc 100%);
+}
+
+.modal-content {
+  padding: 16px;
+  background: linear-gradient(180deg, #fff8d6 0%, #ffe699 100%);
+  text-align: center;
+}
+
+.modal-content h2 {
+  margin: 0 0 10px 0;
+  font-size: 26px;
+  color: #990066;
+  text-shadow: 2px 2px 0 #ffffff;
+}
+
+.modal-img-wrap {
+  background: #002b5c;
+  border: 3px inset #808080;
+  padding: 10px;
+  margin-bottom: 12px;
+}
+
+.modal-img-wrap img {
+  width: 170px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+.modal-text {
+  font-size: 14px;
+  margin: 0 0 14px 0;
+  color: #331a00;
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: center;
+}
+
+.hidden {
+  display: none !important;
+}
+
+@media (max-width: 1020px) {
+  .main-stage-grid {
+    grid-template-columns: 1fr;
+  }
+  .aquarium-stage,
+  .score-chart {
+    grid-column: 1;
+    margin-top: 0;
+  }
+  .bottom-bar {
+    grid-template-columns: 1fr;
+  }
+}

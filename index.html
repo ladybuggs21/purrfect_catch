@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>~*~ Kitty's 2000s LED Aquarium ~*~</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page-wrapper">
+    <!-- Top Centered 2000s Header -->
+    <header class="retro-header">
+      <div class="title-box win-panel">
+        <div class="win-titlebar">
+          <span>&#128049; KITTY_AQUARIUM_2000.EXE</span>
+          <span class="win-dots">_ &#9633; X</span>
+        </div>
+        <div class="title-content">
+          <h1>~*~ Kitty's 2000s LED Aquarium ~*~</h1>
+          <div class="marquee-wrap">
+            <marquee behavior="scroll" direction="left" scrollamount="4">
+              &#10024; Move your hand over the distance sensor to dip the cat paw! Catch fish to light the LED! Watch out for the RARE PUFFER FISH! &#10024;
+            </marquee>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Stage: Aquarium + Bottom Controls in Center Column, Score Chart on Right -->
+    <main class="main-stage-grid">
+      <div class="main-left-col">
+        <section class="aquarium-stage">
+          <div id="aquarium-box" class="aquarium-box win-panel">
+            <div class="win-titlebar">
+              <span>&#128032; LIVE_LED_TANK.SWF [1024x768]</span>
+              <span id="status-pill" class="status-pill offline">SENSOR: OFFLINE</span>
+            </div>
+
+            <!-- Stacked Layers inside 2000s White Frame:
+                 1. Background (bottom) -> 2. Fish & Cat Paw (middle) -> 3. LED Display (top) -->
+            <div id="tank-viewport" class="tank-viewport">
+              <div class="aquarium-stage-inner">
+                <!-- Layer 1: Background (bottom) -->
+                <img
+                  src="Images/background.png"
+                  alt="LED Aquarium Background"
+                  class="layer-bg"
+                  draggable="false"
+                />
+
+                <!-- Layer 2: Swimming Fish (middle) -->
+                <div id="fish-layer" class="layer-fish"></div>
+
+                <!-- Layer 2b: Cat Paw (between background and LED display) -->
+                <img
+                  id="cat-paw"
+                  src="Images/paw.png"
+                  alt="Cat Paw"
+                  class="cat-paw"
+                  draggable="false"
+                />
+
+                <!-- Layer 3: LED Display Overlay (top) -->
+                <img
+                  src="Images/led%20display.png"
+                  alt="LED Display Overlay"
+                  class="layer-led"
+                  draggable="false"
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Bottom Section Below the Aquarium: Sensor & Reset Control -->
+        <section class="bottom-bar">
+          <div class="side-reset-panel win-panel">
+            <div class="win-titlebar">
+              <span>&#9881; SENSOR &amp; RESET CONTROL</span>
+              <span class="win-dots">!</span>
+            </div>
+            <div class="control-row">
+              <button id="connect-btn" class="retro-btn primary-btn" type="button">
+                &#128268; Connect ESP32-S3
+              </button>
+              <button id="reset-btn" class="retro-btn danger-btn" type="button">
+                &#128260; Reset / Restart Game
+              </button>
+            </div>
+            <div id="sensor-diagnostics" class="diagnostics-box">
+              <div><strong>Distance:</strong> <span id="dist-readout">-- cm</span></div>
+              <div><strong>Status:</strong> <span id="sensor-message">Click "Connect ESP32-S3" to start!</span></div>
+            </div>
+            <div id="error-banner" class="error-banner hidden">
+              &#9888; Sensor disconnected, out of range, or no hand detected. Check wiring or press <strong>Reset / Restart Game</strong>!
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Right-Side Column: Score Chart + Instructions -->
+      <div class="right-sidebar-col">
+        <aside class="score-chart win-panel" aria-label="Score Chart">
+          <div class="win-titlebar">
+            <span>&#127942; SCORE CHART.HTML</span>
+            <span class="win-dots">&#9733;</span>
+          </div>
+          <div class="score-body">
+            <div class="hit-counter-row">
+              <span class="label-2000">FISH CAUGHT:</span>
+              <span id="total-score" class="lcd-counter">0000</span>
+            </div>
+            <table class="score-table">
+              <thead>
+                <tr>
+                  <th>Fish</th>
+                  <th>Caught</th>
+                </tr>
+              </thead>
+              <tbody id="score-breakdown">
+                <!-- Populated by app.js -->
+              </tbody>
+            </table>
+            <div class="rare-tally">
+              <span>&#128033; Rare Puffer:</span>
+              <strong id="rare-score">0</strong>
+            </div>
+          </div>
+        </aside>
+
+        <aside class="retro-badges win-panel" aria-label="Instructions">
+          <div class="win-titlebar">
+            <span>&#128190; INSTRUCTIONS.TXT</span>
+          </div>
+          <div class="badges-body">
+            <p><strong>How to Play:</strong> Hold your hand <code>3–25 cm</code> above the distance sensor to move the cat paw down &amp; up on the right side of the tank.</p>
+            <p><strong>Catch Fish:</strong> Touching a fish lights the LED and scores a point. Catch the <strong>rare fish</strong> for a <em>Purrfect Catch!</em></p>
+            <p class="tiny-badges">
+              <span class="badge-chip">ESP32-S3</span>
+              <span class="badge-chip">HC-SR04</span>
+              <span class="badge-chip">WEB SERIAL</span>
+              <span class="badge-chip">BEST IN CHROME</span>
+            </p>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <!-- 2000s Pop-up Modal for Rare Puffer Fish -->
+  <div id="rare-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-window win-panel">
+      <div class="win-titlebar modal-titlebar">
+        <span>&#127881; ALERT: RARE_CATCH.EXE</span>
+        <span class="win-dots">&#9733;</span>
+      </div>
+      <div class="modal-content">
+        <h2 id="modal-title">Purrfect Catch!</h2>
+        <div class="modal-img-wrap">
+          <img src="Images/puffer_fish(rare).PNG" alt="Rare Puffer Fish" />
+        </div>
+        <p class="modal-text">
+          You caught the <strong>Puffer Fish</strong> making it a <strong>Purrfect Catch!</strong>
+        </p>
+        <div class="modal-actions">
+          <button id="modal-restart-btn" class="retro-btn primary-btn" type="button">
+            &#128260; Restart Gameplay
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
