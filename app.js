@@ -1,20 +1,22 @@
 // Kitty's 2000s LED Aquarium - Game & Web Serial Controller
 
 const NORMAL_FISH_TYPES = [
-  { id: "nemo", name: "Nemo", src: "Images/nemo.PNG", sizePct: 20 },
-  { id: "bannerfish", name: "Bannerfish", src: "Images/bannerfish.PNG", sizePct: 20 },
-  { id: "yellowfish", name: "Yellowfish", src: "Images/yellowfish.PNG", sizePct: 14 },
-  { id: "pinkfish", name: "Pinkfish", src: "Images/pinkfish.PNG", sizePct: 14 },
-  { id: "moorish", name: "Moorish Idol", src: "Images/moorish%20idol.PNG", sizePct: 32 },
-  { id: "dory", name: "Dory", src: "Images/dory.PNG", sizePct: 21 },
-  { id: "seahorse", name: "Seahorse", src: "Images/Seahorse.PNG", sizePct: 12 },
-  { id: "tetra_blue", name: "Tetra (Blue)", src: "Images/tetra(blue).PNG", sizePct: 12 },
-  { id: "tetra_green", name: "Tetra (Green)", src: "Images/tetra(green).PNG", sizePct: 12 }
+  { id: "nemo", name: "Nemo", alt: "Orange and white clownfish (Nemo)", src: "Images/nemo.PNG", sizePct: 20 },
+  { id: "bannerfish", name: "Bannerfish", alt: "Black and white striped bannerfish", src: "Images/bannerfish.PNG", sizePct: 20 },
+  { id: "yellowfish", name: "Yellowfish", alt: "Yellow aquarium fish", src: "Images/yellowfish.PNG", sizePct: 14 },
+  { id: "pinkfish", name: "Pinkfish", alt: "Pink aquarium fish", src: "Images/pinkfish.PNG", sizePct: 14 },
+  { id: "moorish", name: "Moorish Idol", alt: "Yellow, black, and white Moorish idol fish", src: "Images/moorish%20idol.PNG", sizePct: 32 },
+  { id: "dory", name: "Dory", alt: "Blue tang fish (Dory)", src: "Images/dory.PNG", sizePct: 21 },
+  { id: "seahorse", name: "Seahorse", alt: "Seahorse", src: "Images/Seahorse.PNG", sizePct: 12 },
+  { id: "tetra_blue", name: "Tetra (Blue)", alt: "Blue neon tetra fish", src: "Images/tetra(blue).PNG", sizePct: 12 },
+  { id: "tetra_green", name: "Tetra (Green)", alt: "Green neon tetra fish", src: "Images/tetra(green).PNG", sizePct: 12 }
 ];
 
 const RARE_PUFFER = {
   id: "puffer",
   name: "Puffer Fish",
+  alt: "Swimming puffer fish",
+  rareAlt: "Puffed-up rare puffer fish",
   src: "Images/puffer_fish.PNG",
   rareSrc: "Images/puffer_fish(rare).PNG",
   sizePct: 25
@@ -92,7 +94,7 @@ function renderScoreChart() {
     tr.innerHTML = `
       <td>
         <div class="fish-cell">
-          <img src="${f.src}" alt="${f.name}" />
+          <img src="${f.src}" alt="${f.alt}" />
           <span>${f.name}</span>
         </div>
       </td>
@@ -130,7 +132,7 @@ function spawnFish(fishDef, isRare = false, slotIndex = null, totalSlots = 1) {
 
   const img = document.createElement("img");
   img.src = fishDef.src;
-  img.alt = fishDef.name;
+  img.alt = fishDef.alt || fishDef.name;
   img.className = "fish-sprite" + (isRare ? " rare-glow" : "");
   img.style.width = `${fishDef.sizePct}%`;
   img.draggable = false;
@@ -236,6 +238,7 @@ function handleFishCatch(fish, index) {
     fish.transformed = true;
     fish.vx = 0;
     fish.el.src = RARE_PUFFER.rareSrc;
+    fish.el.alt = RARE_PUFFER.rareAlt;
     sendSerialCommand("BUZZ_RARE");
 
     totalCaught += 1;
