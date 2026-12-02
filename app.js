@@ -54,6 +54,7 @@ const connectBtn = document.getElementById("connect-btn");
 const resetBtn = document.getElementById("reset-btn");
 const rareModalEl = document.getElementById("rare-modal");
 const modalRestartBtn = document.getElementById("modal-restart-btn");
+const catchLogListEl = document.getElementById("catch-log-list");
 
 // Game State
 let fishes = [];
@@ -230,6 +231,17 @@ function rectsOverlap(a, b) {
   );
 }
 
+function addCatchLog(message, isRare = false) {
+  if (!catchLogListEl) return;
+  const li = document.createElement("li");
+  li.textContent = `> ${message}`;
+  if (isRare) li.classList.add("rare-entry");
+  catchLogListEl.prepend(li);
+  while (catchLogListEl.children.length > 20) {
+    catchLogListEl.removeChild(catchLogListEl.lastElementChild);
+  }
+}
+
 function handleFishCatch(fish, index) {
   triggerPawRetract();
 
@@ -243,6 +255,7 @@ function handleFishCatch(fish, index) {
     totalCaught += 1;
     rareCaught += 1;
     renderScoreChart();
+    addCatchLog("PURRFECT! Caught Rare Puffer!", true);
     showCatchPop(fish.x, fish.y, "PURRFECT!");
     showRareExclamations(fish.x, fish.y);
 
@@ -257,6 +270,7 @@ function handleFishCatch(fish, index) {
   totalCaught += 1;
   speciesCounts[fish.def.id] = (speciesCounts[fish.def.id] || 0) + 1;
   renderScoreChart();
+  addCatchLog(`Caught ${fish.def.name}! (+1)`);
   showCatchPop(fish.x, fish.y, "+1!");
 
   fish.el.remove();
@@ -498,6 +512,9 @@ function resetGame() {
   catPawEl.classList.remove("catching");
 
   populateInitialFish();
+  if (catchLogListEl) {
+    catchLogListEl.innerHTML = "<li>&gt; Game reset! Ready to catch...</li>";
+  }
   sendSerialCommand("RESET");
 
   if (serialConnected) {
