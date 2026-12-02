@@ -231,7 +231,6 @@ function rectsOverlap(a, b) {
 }
 
 function handleFishCatch(fish, index) {
-  sendSerialCommand("LED_PULSE");
   triggerPawRetract();
 
   if (fish.isRare && !fish.transformed) {
@@ -254,6 +253,7 @@ function handleFishCatch(fish, index) {
     return;
   }
 
+  sendSerialCommand("LED_PULSE");
   totalCaught += 1;
   speciesCounts[fish.def.id] = (speciesCounts[fish.def.id] || 0) + 1;
   renderScoreChart();

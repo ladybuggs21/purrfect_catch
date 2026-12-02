@@ -2,7 +2,7 @@
 
 // Set to 1 to test LED directly with the distance sensor (3-20 cm -> LED ON).
 // Set back to 0 for normal game mode (LED only pulses when catching a fish).
-#define DISTANCE_LED_TEST 1
+#define DISTANCE_LED_TEST 0
 
 // HC-SR04 Ultrasonic Sensor + LED + Buzzer for 2000s LED Aquarium Game
 // Safe GPIOs on ESP32-S3 (avoiding 26-37 used by Flash/PSRAM, and 19-20 used by USB)
