@@ -44,6 +44,7 @@ const fishLayer = document.getElementById("fish-layer");
 const catPawEl = document.getElementById("cat-paw");
 const tankViewport = document.getElementById("tank-viewport");
 const totalScoreEl = document.getElementById("total-score");
+const bestScoreEl = document.getElementById("best-score");
 const rareScoreEl = document.getElementById("rare-score");
 const scoreBreakdownEl = document.getElementById("score-breakdown");
 const statusPillEl = document.getElementById("status-pill");
@@ -52,15 +53,19 @@ const sensorMessageEl = document.getElementById("sensor-message");
 const errorBannerEl = document.getElementById("error-banner");
 const connectBtn = document.getElementById("connect-btn");
 const resetBtn = document.getElementById("reset-btn");
+const demoBtn = document.getElementById("demo-btn");
 const rareModalEl = document.getElementById("rare-modal");
 const modalRestartBtn = document.getElementById("modal-restart-btn");
 const catchLogListEl = document.getElementById("catch-log-list");
 
 // Game State
+const BEST_SCORE_KEY = "purrfect_catch_best";
 let fishes = [];
 let totalCaught = 0;
+let bestScore = Number(localStorage.getItem(BEST_SCORE_KEY) || 0) || 0;
 let rareCaught = 0;
 let speciesCounts = {};
+let demoMode = false;
 let pawTopPct = PAW_MIN_TOP_PCT;
 let targetPawTopPct = PAW_MIN_TOP_PCT;
 let isRetracting = false;
@@ -86,7 +91,16 @@ function initCounts() {
 }
 
 function renderScoreChart() {
+  if (totalCaught > bestScore) {
+    bestScore = totalCaught;
+    try {
+      localStorage.setItem(BEST_SCORE_KEY, String(bestScore));
+    } catch (_) {}
+  }
   totalScoreEl.textContent = String(totalCaught).padStart(4, "0");
+  if (bestScoreEl) {
+    bestScoreEl.textContent = String(bestScore).padStart(4, "0");
+  }
   rareScoreEl.textContent = String(rareCaught);
 
   scoreBreakdownEl.innerHTML = "";
@@ -525,8 +539,51 @@ function resetGame() {
   }
 }
 
+function toggleDemoMode() {
+  demoMode = !demoMode;
+  demoBtn.classList.toggle("active", demoMode);
+  demoBtn.textContent = demoMode ? "🖱 Demo Mode: ON" : "🖱 Demo Mode: OFF";
+
+  if (demoMode) {
+    setSensorStatus("online", "Demo Mode: Move mouse over tank or press Up/Down!", false);
+    statusPillEl.textContent = "DEMO: MOUSE/KEYS";
+  } else {
+    targetPawTopPct = PAW_MIN_TOP_PCT;
+    distReadoutEl.textContent = "-- cm";
+    if (serialConnected) {
+      lastValidHandMs = performance.now();
+      setSensorStatus("online", "Connected! Move hand over sensor.", false);
+    } else {
+      setSensorStatus("offline", 'Click "Connect ESP32-S3" to start!', false);
+    }
+  }
+}
+
+tankViewport.addEventListener("mousemove", (e) => {
+  if (!demoMode || isRetracting || gamePaused) return;
+  const rect = tankViewport.getBoundingClientRect();
+  const ratio = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
+  // Top of tank -> 25 cm (resting), bottom of tank -> 3 cm (deepest)
+  const simCm = SENSOR_MAX_CM - ratio * (SENSOR_MAX_CM - SENSOR_MIN_CM);
+  distReadoutEl.textContent = `${simCm.toFixed(1)} cm (demo)`;
+  targetPawTopPct = mapDistanceToPawTop(simCm);
+});
+
+window.addEventListener("keydown", (e) => {
+  if (!demoMode || isRetracting || gamePaused) return;
+  if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+    e.preventDefault();
+    const delta = e.key === "ArrowDown" ? 6 : -6;
+    targetPawTopPct = Math.max(PAW_MIN_TOP_PCT, Math.min(PAW_MAX_TOP_PCT, targetPawTopPct + delta));
+    const ratio = (PAW_MAX_TOP_PCT - targetPawTopPct) / (PAW_MAX_TOP_PCT - PAW_MIN_TOP_PCT);
+    const simCm = SENSOR_MIN_CM + ratio * (SENSOR_MAX_CM - SENSOR_MIN_CM);
+    distReadoutEl.textContent = `${simCm.toFixed(1)} cm (demo)`;
+  }
+});
+
 connectBtn.addEventListener("click", connectSerial);
 resetBtn.addEventListener("click", resetGame);
+demoBtn.addEventListener("click", toggleDemoMode);
 modalRestartBtn.addEventListener("click", resetGame);
 
 // Boot

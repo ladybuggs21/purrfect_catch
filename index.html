@@ -101,6 +101,9 @@
               <button id="reset-btn" class="retro-btn danger-btn" type="button">
                 &#128260; Reset / Restart Game
               </button>
+              <button id="demo-btn" class="retro-btn demo-btn" type="button">
+                &#128433; Demo Mode: OFF
+              </button>
             </div>
             <div id="sensor-diagnostics" class="diagnostics-box">
               <div><strong>Distance:</strong> <span id="dist-readout">-- cm</span></div>
@@ -134,6 +137,10 @@
             <div class="hit-counter-row">
               <span class="label-2000">FISH CAUGHT:</span>
               <span id="total-score" class="lcd-counter">0000</span>
+            </div>
+            <div class="hit-counter-row best-score-row">
+              <span class="label-2000">BEST SCORE:</span>
+              <span id="best-score" class="lcd-counter best-lcd">0000</span>
             </div>
             <table class="score-table">
               <thead>

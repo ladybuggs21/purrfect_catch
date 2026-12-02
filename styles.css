@@ -160,6 +160,16 @@ body {
   letter-spacing: 2px;
 }
 
+.best-score-row {
+  margin-bottom: 6px;
+}
+
+.lcd-counter.best-lcd {
+  color: #ffdd33;
+  font-size: 14px;
+  padding: 1px 7px;
+}
+
 .score-table {
   width: 100%;
   border-collapse: collapse;
@@ -458,6 +468,18 @@ body {
   background: linear-gradient(180deg, #ff9966 0%, #cc3300 100%);
   color: #ffffff;
   text-shadow: 1px 1px 0 #550000;
+}
+
+.demo-btn {
+  background: linear-gradient(180deg, #b8f2ff 0%, #55b2d9 100%);
+  color: #002244;
+}
+
+.demo-btn.active {
+  background: linear-gradient(180deg, #7dff9b 0%, #1d9c40 100%);
+  color: #ffffff;
+  text-shadow: 1px 1px 0 #084018;
+  border-style: inset;
 }
 
 .diagnostics-box {
