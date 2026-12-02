@@ -581,15 +581,15 @@ body {
 }
 
 .modal-img-wrap::before {
-  content: "✦   ★     ✧       ★   ✦\A   ✧       ✦   ★     ✧";
+  content: "  ✦               ★\A\A★                   ✧\A\A    ✧           ✦";
   white-space: pre;
   position: absolute;
-  inset: 8px 12px;
-  font-size: 16px;
-  line-height: 2.6;
+  inset: 10px 14px;
+  font-size: 22px;
+  line-height: 1.5;
   letter-spacing: 6px;
-  color: rgba(255, 236, 130, 0.85);
-  text-shadow: 0 0 6px rgba(255, 255, 255, 0.8);
+  color: rgba(255, 236, 130, 0.9);
+  text-shadow: 0 0 8px rgba(255, 255, 255, 0.85);
   pointer-events: none;
   z-index: 1;
   animation: modalStarTwinkle 1.8s ease-in-out infinite alternate;
