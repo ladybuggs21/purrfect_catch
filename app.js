@@ -1,15 +1,15 @@
 // Kitty's 2000s LED Aquarium - Game & Web Serial Controller
 
 const NORMAL_FISH_TYPES = [
-  { id: "nemo", name: "Nemo", alt: "Orange and white clownfish (Nemo)", src: "Images/nemo.PNG", sizePct: 20 },
-  { id: "bannerfish", name: "Bannerfish", alt: "Black and white striped bannerfish", src: "Images/bannerfish.PNG", sizePct: 20 },
-  { id: "yellowfish", name: "Yellowfish", alt: "Yellow aquarium fish", src: "Images/yellowfish.PNG", sizePct: 14 },
-  { id: "pinkfish", name: "Pinkfish", alt: "Pink aquarium fish", src: "Images/pinkfish.PNG", sizePct: 14 },
-  { id: "moorish", name: "Moorish Idol", alt: "Yellow, black, and white Moorish idol fish", src: "Images/moorish%20idol.PNG", sizePct: 32 },
-  { id: "dory", name: "Dory", alt: "Blue tang fish (Dory)", src: "Images/dory.PNG", sizePct: 21 },
+  { id: "nemo", name: "Clownfish", alt: "Orange and white clownfish (Nemo)", src: "Images/nemo.PNG", sizePct: 20 },
+  { id: "bannerfish", name: "Striped Banner", alt: "Black and white striped bannerfish", src: "Images/bannerfish.PNG", sizePct: 20 },
+  { id: "yellowfish", name: "Sunny Tang", alt: "Yellow aquarium fish", src: "Images/yellowfish.PNG", sizePct: 14 },
+  { id: "pinkfish", name: "Rosy Fin", alt: "Pink aquarium fish", src: "Images/pinkfish.PNG", sizePct: 14 },
+  { id: "moorish", name: "Phantom Fin", alt: "Yellow, black, and white Moorish idol fish", src: "Images/moorish%20idol.PNG", sizePct: 32 },
+  { id: "dory", name: "Regal Dory", alt: "Blue tang fish (Dory)", src: "Images/dory.PNG", sizePct: 21 },
   { id: "seahorse", name: "Seahorse", alt: "Seahorse", src: "Images/Seahorse.PNG", sizePct: 12 },
-  { id: "tetra_blue", name: "Tetra (Blue)", alt: "Blue neon tetra fish", src: "Images/tetra(blue).PNG", sizePct: 12 },
-  { id: "tetra_green", name: "Tetra (Green)", alt: "Green neon tetra fish", src: "Images/tetra(green).PNG", sizePct: 12 }
+  { id: "tetra_blue", name: "Electric Tetra", alt: "Blue neon tetra fish", src: "Images/tetra(blue).PNG", sizePct: 12 },
+  { id: "tetra_green", name: "Lime Neon", alt: "Green neon tetra fish", src: "Images/tetra(green).PNG", sizePct: 12 }
 ];
 
 const RARE_PUFFER = {

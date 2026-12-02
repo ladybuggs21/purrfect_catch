@@ -154,7 +154,7 @@ body {
 .score-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 11px;
+  font-size: 13px;
   background: #ffffff;
   border: 2px inset #808080;
   margin-bottom: 8px;
@@ -180,15 +180,19 @@ body {
   font-weight: bold;
 }
 
+.score-table td:last-child {
+  font-size: 15px;
+}
+
 .fish-cell {
   display: flex;
   align-items: center;
-  gap: 5px;
+  gap: 8px;
 }
 
 .fish-cell img {
-  width: 20px;
-  height: 15px;
+  width: 28px;
+  height: 21px;
   object-fit: contain;
 }
 
