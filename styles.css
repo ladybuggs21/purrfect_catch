@@ -648,3 +648,130 @@ body {
     grid-template-columns: 1fr;
   }
 }
+
+@media (max-width: 640px) {
+  body {
+    padding: 8px;
+  }
+
+  .page-wrapper {
+    gap: 10px;
+  }
+
+  .main-stage-grid {
+    gap: 10px;
+  }
+
+  .aquarium-stage {
+    order: 1;
+  }
+
+  .bottom-bar {
+    order: 2;
+  }
+
+  .right-sidebar-col {
+    order: 3;
+    gap: 10px;
+  }
+
+  .right-sidebar-col .retro-badges {
+    order: 1;
+  }
+
+  .right-sidebar-col .score-chart {
+    order: 2;
+  }
+
+  .catch-log-panel {
+    order: 4;
+  }
+
+  .title-content {
+    padding: 8px 10px;
+  }
+
+  .title-content h1 {
+    font-size: 16px;
+    margin-bottom: 6px;
+  }
+
+  .marquee-wrap {
+    font-size: 11px;
+    padding: 3px 5px;
+  }
+
+  .win-titlebar,
+  .aquarium-box .win-titlebar {
+    font-size: 11px;
+    padding: 5px 8px;
+  }
+
+  .status-pill {
+    font-size: 10px;
+    padding: 2px 6px;
+  }
+
+  .tank-viewport {
+    aspect-ratio: 3412 / 2697;
+    padding: 1%;
+  }
+
+  .aquarium-stage-inner {
+    width: 100%;
+    height: auto;
+    transform: translateY(-2%);
+  }
+
+  .control-row {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    padding: 8px;
+  }
+
+  .control-row .retro-btn {
+    width: auto;
+    padding: 5px 9px;
+    font-size: 11px;
+  }
+
+  .diagnostics-box {
+    margin: 0 8px 8px 8px;
+    font-size: 11px;
+  }
+
+  .score-table {
+    font-size: 12px;
+  }
+
+  .score-table td:last-child {
+    font-size: 14px;
+  }
+
+  .fish-cell img {
+    width: 22px;
+    height: 17px;
+  }
+
+  .catch-pop {
+    font-size: 14px;
+  }
+
+  .rare-bang {
+    font-size: 18px;
+  }
+
+  .modal-content {
+    padding: 12px;
+  }
+
+  .modal-content h2 {
+    font-size: 22px;
+  }
+
+  .modal-img-wrap img {
+    width: 135px;
+  }
+}

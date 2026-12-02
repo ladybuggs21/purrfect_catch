@@ -560,15 +560,38 @@ function toggleDemoMode() {
   }
 }
 
-tankViewport.addEventListener("mousemove", (e) => {
-  if (!demoMode || isRetracting || gamePaused) return;
+function updateDemoPawFromClientY(clientY) {
   const rect = tankViewport.getBoundingClientRect();
-  const ratio = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
+  const ratio = Math.max(0, Math.min(1, (clientY - rect.top) / rect.height));
   // Top of tank -> 25 cm (resting), bottom of tank -> 3 cm (deepest)
   const simCm = SENSOR_MAX_CM - ratio * (SENSOR_MAX_CM - SENSOR_MIN_CM);
   distReadoutEl.textContent = `${simCm.toFixed(1)} cm (demo)`;
   targetPawTopPct = mapDistanceToPawTop(simCm);
+}
+
+tankViewport.addEventListener("mousemove", (e) => {
+  if (!demoMode || isRetracting || gamePaused) return;
+  updateDemoPawFromClientY(e.clientY);
 });
+
+tankViewport.addEventListener(
+  "touchstart",
+  (e) => {
+    if (!demoMode || isRetracting || gamePaused || !e.touches[0]) return;
+    updateDemoPawFromClientY(e.touches[0].clientY);
+  },
+  { passive: true }
+);
+
+tankViewport.addEventListener(
+  "touchmove",
+  (e) => {
+    if (!demoMode || isRetracting || gamePaused || !e.touches[0]) return;
+    e.preventDefault();
+    updateDemoPawFromClientY(e.touches[0].clientY);
+  },
+  { passive: false }
+);
 
 window.addEventListener("keydown", (e) => {
   if (!demoMode || isRetracting || gamePaused) return;
