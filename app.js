@@ -227,10 +227,10 @@ function showCatchPop(xPct, yPct, text) {
 
 function triggerPawRetract() {
   isRetracting = true;
-  retractUntilMs = performance.now() + 850;
+  retractUntilMs = performance.now() + 1400;
   targetPawTopPct = PAW_MIN_TOP_PCT;
   catPawEl.classList.add("catching");
-  setTimeout(() => catPawEl.classList.remove("catching"), 450);
+  setTimeout(() => catPawEl.classList.remove("catching"), 700);
 }
 
 function rectsOverlap(a, b) {
@@ -351,7 +351,8 @@ function stepGame(nowMs) {
       isRetracting = false;
     }
     const desiredTop = isRetracting ? PAW_MIN_TOP_PCT : targetPawTopPct;
-    pawTopPct += (desiredTop - pawTopPct) * 0.03;
+    const pawLerp = isRetracting ? 0.012 : 0.03;
+    pawTopPct += (desiredTop - pawTopPct) * pawLerp;
     catPawEl.style.top = `${pawTopPct}%`;
 
     // Check collisions when paw is not retracting and has dipped into tank
