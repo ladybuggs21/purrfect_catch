@@ -108,6 +108,15 @@ body {
   text-align: center;
 }
 
+.title-paw {
+  width: 0.9em;
+  height: 0.9em;
+  fill: currentColor;
+  vertical-align: -0.1em;
+  margin: 0 4px;
+  filter: drop-shadow(2px 2px 0 #ffffff) drop-shadow(1px 1px 0 #70c5ff);
+}
+
 .marquee-wrap {
   background: #001133;
   color: #66ff99;
