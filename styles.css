@@ -217,7 +217,7 @@ body {
 .tank-viewport {
   position: relative;
   width: 100%;
-  aspect-ratio: 16 / 11;
+  aspect-ratio: 16 / 11.5;
   overflow: hidden;
   background-color: #f7f9fc;
   background-image:
@@ -226,15 +226,17 @@ body {
   background-size: 20px 20px;
   border-top: 2px inset #808080;
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: center;
-  padding: 12% 5% 3% 5%;
+  padding: 0% 2% 2% 2%;
 }
 
 .aquarium-stage-inner {
   position: relative;
-  width: 100%;
+  height: 100%;
+  max-width: 100%;
   aspect-ratio: 3412 / 2697;
+  transform: translateY(-1.5%);
 }
 
 /* Layer 1: Background */
